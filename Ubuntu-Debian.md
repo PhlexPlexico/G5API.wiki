@@ -5,7 +5,7 @@ It's preferable to use node version manager (nvm) to control node installations.
 
 ```curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash```
 
-After installation
+After installation, close and re-open your command window, and run the following statement:
 
 ```nvm install 13.8.0```
 
