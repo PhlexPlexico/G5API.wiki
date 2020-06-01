@@ -37,10 +37,10 @@ Where `{ENV}` is either dev, test, or nothing (for production). Write down the p
 ### Redis
 To ensure we have a secure installation for Redis, we must also edit the config file. Using your favourite text editor (such as vi/vim), open the file located at `/etc/redis/redis.conf` and locate the line `requirepass`. Un-comment this line (remove the `#`) and change the password to something nice and secure. This will prevent anyone from logging into the redis database and stealing sessions. Write down this password as it will be needed. Once that is done, you may restart your redis instance via:
 
-```sudo systemctl restart redis-server```
+```sudo service redis-server restart```
 
 and check the status of redis with the following command:
 
-```sudo systemctl status redis-server```
+```sudo service redis-server status```
 
 With that, all requirements for the API have been met. Next up is configuring the application, which can be found at [this page](https://github.com/PhlexPlexico/G5API/wiki/Configuration).
