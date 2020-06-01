@@ -43,4 +43,4 @@ and check the status of redis with the following command:
 
 ```sudo systemctl status redis-server```
 
-With that, all requirements for the API have been met. Next up is configuring the application, which can be found at [this page]().
+With that, all requirements for the API have been met. Next up is configuring the application, which can be found at [this page](https://github.com/PhlexPlexico/G5API/wiki/Configuration).
