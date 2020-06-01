@@ -26,7 +26,11 @@ You may wish to ensure that mariadb runs on system startup, this can be done wit
 
 Once running, please run the secure installation, then create a get5 user after logging in:
 
-```CREATE USER 'get5_user'@'localhost' IDENTIFIED BY 'sup3r_s3cUr3_p4ssw0rD'; GRANT ALL PRIVILEGES ON get5{ENV}.* TO 'get5_user'@'localhost'; GRANT ALL PRIVILEGES ON get5{ENV}.* TO 'get5_user'@'localhost';```
+```
+CREATE USER 'get5_user'@'localhost' IDENTIFIED BY 'sup3r_s3cUr3_p4ssw0rD'; 
+GRANT ALL PRIVILEGES ON get5{ENV}.* TO 'get5_user'@'localhost'; 
+FLUSH PRIVILEGES;
+```
 
 Where `{ENV}` is either dev, test, or nothing (for production). Write down the password that you gave `get5_user` as this will be needed later.
 
