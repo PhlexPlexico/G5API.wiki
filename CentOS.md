@@ -24,7 +24,7 @@ You may wish to ensure that mariadb runs on system startup, this can be done wit
 
 ```sudo systemctl enable mariadb```
 
-Once running, please run the secure installation (`sudo mysql_secure_installation`), then create a get5 user after logging in:
+Once running, please run the secure installation(`mysql_secure_installation`), then create a get5 user after logging in as root:
 
 ```
 CREATE USER 'get5_user'@'localhost' IDENTIFIED BY 'sup3r_s3cUr3_p4ssw0rD'; 
