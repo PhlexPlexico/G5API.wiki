@@ -7,7 +7,9 @@ In order to configure the application, there are a few `.template` files located
     "hostname": "http://localhost",
     "dbKey": "Database 16 Byte Key.",
     "steamAPIKey": "API Key For Steam Calls.",
-    "sharedSecret": "a secure secret for jwt sigining."
+    "sharedSecret": "a secure secret for jwt sigining.",
+    "clientHome": "http://localhost:8080",
+    "useRedis": true
   },
   "development": {
     "driver": "mysql",
@@ -44,7 +46,12 @@ The `dbKey` field is a 16 byte key used to generate some security for storing RC
 
 The `steamAPIKey` is the developer API key that you must retrieve from [Steam](steamcommunity.com/dev/apikey). Just paste this key within the quotes. 
 
-The `sharedSecret` is something that is currently a WIP, and is being assessed. Right now, you do **not** need to worry about this, and can leave it as is.
+The `sharedSecret` is used to save sessions to a cookie. Make sure you make this as unique as possible to avoid anyone gaining unauthorized user access.
+
+The `clientHome` is a URL to use on redirects during authentication. This is what your front-end URL is supposed to be. In this case, [G5V](https://github.com/phlexplexic/G5V) uses `localhost:8080` to run its development server on, so it is set to that. If you wish to use this over the network, and not just your machine, set it to your front-ends local IP address. CORS is also enabled for that URL specifically, to prevent any unauthorized usage of the API.
+
+The `useRedis` option (`true`/`false`) is mainly used for setup and config. Depending on your setup, you may not be able to run a redis instance for session storage. Just switch this to false, and you will be able to use the applications session storage. *This is not recommended* however, so please make sure you get a redis-server running.
+
 
 ## Development/Test/Production
 This block of configuration is where all the database information goes. The main thing you have to worry about during setup is the following:
