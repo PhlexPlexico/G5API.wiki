@@ -73,5 +73,13 @@ This block of configuration is where all the database information goes. The main
 ## Admins/Super Admins
 These last two sections both take Steam64 IDs that are separated by commas. A super admin will have access to RCON passwords of all the servers, and would be able to run any RCON commands against a game server as well. An admin has a bit less access, but should be able to cancel matches, edit teams, etc.
 
-## Finish
+## Apply database configs
+Depending on the environment, setup will change based on the environment keyword. It's all taken care of as something the package.json. So, for example if you're running a production build, simply run the following commands:
+```bash
+yarn migrate-create-prod
+yarn migrate-prod-upgrade
+```
+Then you are all set!
+
+## Starting the app
 Once this is all setup, run `yarn` to get all the dependencies, set your `NODE_ENV` and then `yarn start`! The API will be up and running!
