@@ -5,4 +5,4 @@ Installation
 - [CentOS](https://github.com/PhlexPlexico/G5API/wiki/CentOS)
 - [macOS](https://github.com/PhlexPlexico/G5API/wiki/macOS)
 
-[Configuration](https://github.com/PhlexPlexico/G5API/wiki/Configuraton)
+[Configuration](https://github.com/PhlexPlexico/G5API/wiki/Configuration)
