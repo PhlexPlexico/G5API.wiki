@@ -9,7 +9,8 @@ In order to configure the application, there are a few `.template` files located
     "steamAPIKey": "API Key For Steam Calls.",
     "sharedSecret": "a secure secret for jwt sigining.",
     "clientHome": "http://localhost:8080",
-    "useRedis": true
+    "useRedis": true,
+    "apiURL": "http://localhost:8080/api"
   },
   "development": {
     "driver": "mysql",
@@ -52,6 +53,7 @@ The `clientHome` is a URL to use on redirects during authentication. This is wha
 
 The `useRedis` option (`true`/`false`) is mainly used for setup and config. Depending on your setup, you may not be able to run a redis instance for session storage. Just switch this to false, and you will be able to use the applications session storage. *This is not recommended* however, so please make sure you get a redis-server running.
 
+The `apiURL` portion in the config is the URL that is going to be sent to the counter-strike servers. Please set this as a direct link to your API. Be it through a reverse proxy (via nginx, webpack, etc), or a direct link to the API, where the welcome page is displayed (i.e. `message: "Welcome to G5API!"` upon login).
 
 ## Development/Test/Production
 This block of configuration is where all the database information goes. The main thing you have to worry about during setup is the following:
