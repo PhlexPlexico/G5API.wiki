@@ -81,6 +81,10 @@ Depending on the environment, setup will change based on the environment keyword
 yarn migrate-create-prod
 yarn migrate-prod-upgrade
 ```
+If you have created the database already (per instructions in the installation notes), you will only need to run the following command:
+```bash
+yarn migrate-prod-upgrade
+```
 Then you are all set!
 
 ## Starting the app
