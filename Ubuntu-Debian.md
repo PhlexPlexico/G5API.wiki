@@ -10,7 +10,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
 After installation, close and re-open your command window, and run the following statement:
 
 ```bash
-nvm install 13.8.0
+nvm install 14.17.5
 ```
 
 ## Install Yarn
