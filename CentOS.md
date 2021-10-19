@@ -7,7 +7,7 @@ It's preferable to use node version manager (nvm) to control node installations.
 
 After installation, close and re-open your command window, and run the following statement:
 
-```nvm install 13.8.0```
+```nvm install 14.17.5```
 
 ## Install required database software
 
