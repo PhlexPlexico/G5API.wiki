@@ -56,7 +56,7 @@ The `useRedis` option (`true`/`false`) is mainly used for setup and config. Depe
 
 The `apiURL` portion in the config is the URL that is going to be sent to the counter-strike servers. Please set this as a direct link to your API. Be it through a reverse proxy (via nginx, webpack, etc), or a direct link to the API, where the welcome page is displayed (i.e. `message: "Welcome to G5API!"` upon login).
 
-The `uploadDemos` option is a boolean value to enable demo uploading from a game server to your API server. However, since demos tend to be rather large, there is also some configuration you have to enable in your nginx/caddy/apache instance.
+The `uploadDemos` option is a boolean value to enable demo uploading from a game server to your API server. However, since demos tend to be rather large, there is also some configuration you have to enable in your nginx/caddy/apache instance _if you are using a reverse proxy. This must be done on the reverse proxy. Whether that is on the same server as G5API or not is completely up to your setup._
 - For NGINX, the default value should be this in `/etc/nginx/sites-enabled/default` inside the `server` block - `client_max_body_size 256M;` 128MB should be sufficient, but this is in case a demo is ridiculously large.
 - For Caddy you will have to create another block inside your server to have the following:
 ```Caddyfile
