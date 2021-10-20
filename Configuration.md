@@ -11,7 +11,7 @@ In order to configure the application, there are a few `.template` files located
     "clientHome": "http://localhost:8080",
     "useRedis": true,
     "apiURL": "http://localhost:8080/api",
-    "uploadDemos": "false"
+    "uploadDemos": false
   },
   "development": {
     "driver": "mysql",
