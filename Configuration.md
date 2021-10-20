@@ -10,7 +10,8 @@ In order to configure the application, there are a few `.template` files located
     "sharedSecret": "a secure secret for jwt sigining.",
     "clientHome": "http://localhost:8080",
     "useRedis": true,
-    "apiURL": "http://localhost:8080/api"
+    "apiURL": "http://localhost:8080/api",
+    "uploadDemos": "false"
   },
   "development": {
     "driver": "mysql",
@@ -54,6 +55,23 @@ The `clientHome` is a URL to use on redirects during authentication. This is wha
 The `useRedis` option (`true`/`false`) is mainly used for setup and config. Depending on your setup, you may not be able to run a redis instance for session storage. Just switch this to false, and you will be able to use the applications session storage. *This is not recommended* however, so please make sure you get a redis-server running.
 
 The `apiURL` portion in the config is the URL that is going to be sent to the counter-strike servers. Please set this as a direct link to your API. Be it through a reverse proxy (via nginx, webpack, etc), or a direct link to the API, where the welcome page is displayed (i.e. `message: "Welcome to G5API!"` upon login).
+
+The `uploadDemos` option is a boolean value to enable demo uploading from a game server to your API server. However, since demos tend to be rather large, there is also some configuration you have to enable in your nginx/caddy/apache instance.
+- For NGINX, the default value should be this in `/etc/nginx/sites-enabled/default` inside the `server` block - `client_max_body_size 256M;` 128MB should be sufficient, but this is in case a demo is ridiculously large.
+- For Caddy you will have to create another block inside your server to have the following:
+```Caddyfile
+request_body {
+  max_size 256MB
+}
+```
+- For apache it should already be defaulted to `0` (unlimited). If there is a problem with it, you can limit it in either the `.htaccess` file or `httpd.conf` file with the following syntax:
+```
+<Directory "/path/to/G5API/public/">
+	LimitRequestBody  256000000
+</Directory>
+```
+
+Remember, these settings may not be needed for the latter two web servers, and this would be only required if you are using a reverse proxy to the API. If you are using direct access (i.e. `https://yourget5site.com:3301`), you should not need any of these changes since you are using node, and not a web server that forwards the requests to the API.
 
 ## Development/Test/Production
 This block of configuration is where all the database information goes. The main thing you have to worry about during setup is the following:
