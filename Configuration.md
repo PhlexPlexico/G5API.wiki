@@ -106,4 +106,4 @@ yarn migrate-prod-upgrade
 Then you are all set!
 
 ## Starting the app
-Once this is all setup, run `yarn` to get all the dependencies, set your `NODE_ENV` and then `yarn start`! The API will be up and running!
+Once this is all setup, run `yarn` to get all the dependencies, set your `NODE_ENV` and then `yarn startprod`! The API will be up and running!
