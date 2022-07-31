@@ -11,7 +11,8 @@ In order to configure the application, there are a few `.template` files located
     "clientHome": "http://localhost:8080",
     "useRedis": true,
     "apiURL": "http://localhost:8080/api",
-    "uploadDemos": false
+    "uploadDemos": false,
+    "localLoginEnabled": true
   },
   "development": {
     "driver": "mysql",
@@ -23,10 +24,8 @@ In order to configure the application, there are a few `.template` files located
     "host": "127.0.0.1",
     "port": 3306,
     "connectionLimit": 15,
-    "redisHost": "localhost",
-    "redisPort": 6379,
-    "redisTTL": 86400,
-    "redisPass": "super_secure"
+    "redisUrl": "redis://:super_secure@localhost:6379",
+    "redisTTL": 86400
   },
   "admins": {
     "steam_ids": "admins,go,here"
@@ -73,6 +72,8 @@ request_body {
 
 Remember, these settings may not be needed for the latter two web servers, and this would be only required if you are using a reverse proxy to the API. If you are using direct access (i.e. `https://yourget5site.com:3301`), you should not need any of these changes since you are using node, and not a web server that forwards the requests to the API.
 
+The `localLoginEnabled` is a config call that will either enable or disable "local" (i.e. no steam Login) registration and sign in. This feature is mainly used for LAN events that try to Firewall off as much as possible. The API itself requires a Steam Connection for a few things, but should still be operable without.
+
 ## Development/Test/Production
 This block of configuration is where all the database information goes. The main thing you have to worry about during setup is the following:
 
@@ -86,9 +87,7 @@ This block of configuration is where all the database information goes. The main
 
 `port` is only changed if you have changed the default port of your mysql installation. Leave it as is if you have not.
 
-`redisHost` is the same as `host` above. Leave if it Redis is installed on the machine running the API.
-
-`redisPass` is the password that you placed in the `redis.conf` file on your system, please paste it in there.
+`redisUrl` is the same as `host` above. Leave if it Redis is installed on the machine running the API. However, the password should most definitely be changed. This password that you placed in the `redis.conf` file on your system should be where `super_secure` is, past the colon.
 
 ## Admins/Super Admins
 These last two sections both take Steam64 IDs that are separated by commas. A super admin will have access to RCON passwords of all the servers, and would be able to run any RCON commands against a game server as well. An admin has a bit less access, but should be able to cancel matches, edit teams, etc.
