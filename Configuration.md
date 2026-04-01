@@ -12,7 +12,13 @@ In order to configure the application, there are a few `.template` files located
     "useRedis": true,
     "apiURL": "http://localhost:8080/api",
     "uploadDemos": false,
-    "localLoginEnabled": true
+    "localLoginEnabled": true,
+    "redisUrl": "redis://:super_secure@localhost:6379",
+    "redisTTL": 86400,
+    "queueTTL": 3600,
+    "serverPingTimeoutMs": 5000,
+    "serverProvider": "local"
+
   },
   "development": {
     "driver": "mysql",
@@ -23,16 +29,23 @@ In order to configure the application, there are a few `.template` files located
     "flags": { "ENV": "MYSQL_FLAGS" },
     "host": "127.0.0.1",
     "port": 3306,
-    "connectionLimit": 15,
-    "redisUrl": "redis://:super_secure@localhost:6379",
-    "redisTTL": 86400
+    "connectionLimit": 15
   },
   "admins": {
     "steam_ids": "admins,go,here"
   },
   "super_admins": {
     "steam_ids": "super_admins,go,here"
-  }
+  },
+  "defaultMaps": [
+    { "map_name": "de_inferno", "map_display_name": "Inferno" },
+    { "map_name": "de_ancient", "map_display_name": "Ancient" },
+    { "map_name": "de_mirage", "map_display_name": "Mirage" },
+    { "map_name": "de_nuke", "map_display_name": "Nuke" },
+    { "map_name": "de_anubis", "map_display_name": "Anubis" },
+    { "map_name": "de_dust2", "map_display_name": "Dust II" },
+    { "map_name": "de_vertigo", "map_display_name": "Vertigo" }
+  ]
 }
 ```
 
@@ -74,6 +87,16 @@ Remember, these settings may not be needed for the latter two web servers, and t
 
 The `localLoginEnabled` is a config call that will either enable or disable "local" (i.e. no steam Login) registration and sign in. This feature is mainly used for LAN events that try to Firewall off as much as possible. The API itself requires a Steam Connection for a few things, but should still be operable without.
 
+The `redisUrl` is the URL for the redis instance that you will connect to. This instance controls login sessions, as well as queues for creating pick up games (PUGs). This password that you placed in the `redis.conf` file on your system should be where `super_secure` is, past the colon. Please make sure this is changed to something more secure.
+
+The `redisTTL` is a value for how long the session should be stored in the database in seconds. If you wish to have people logged in for longer, you may set this value higher.
+
+The `queueTTL` is the amount of time in seconds a queue will remain alive and waiting for players. After this time is reached, it will remove the queue from redis.
+
+The `serverPingTimeoutMs` is used for RCON connections to game servers. By default, if there is no response from a game server for 5 seconds (5000ms), the API will consider it a timeout and the server will be considered unreachable.
+
+The `serverProvider` field currently has two values that are configurable, and is used for the queues for match creation. Either `local`, which will provision a server that is available to a user, or `dathost`, which will search the users information for a dathost username and password, as well as a Steam Game Server Login Token (GSLT) and will automatically provision and setup a DatHost server and install the necessary plugins to manage the match and store stats.
+
 ## Development/Test/Production
 This block of configuration is where all the database information goes. The main thing you have to worry about during setup is the following:
 
@@ -86,8 +109,6 @@ This block of configuration is where all the database information goes. The main
 `host` is dependent on wherever your database is hosted. If on a separate server, please fill in the correct IP. If it is running on the same machine, leave it as is.
 
 `port` is only changed if you have changed the default port of your mysql installation. Leave it as is if you have not.
-
-`redisUrl` is the same as `host` above. Leave if it Redis is installed on the machine running the API. However, the password should most definitely be changed. This password that you placed in the `redis.conf` file on your system should be where `super_secure` is, past the colon.
 
 ## Admins/Super Admins
 These last two sections both take Steam64 IDs that are separated by commas. A super admin will have access to RCON passwords of all the servers, and would be able to run any RCON commands against a game server as well. An admin has a bit less access, but should be able to cancel matches, edit teams, etc.
